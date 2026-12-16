@@ -55,7 +55,7 @@ class WorkerThread(QThread):
         self.config_dir = re.search(r"(.+)/.+$", self.config_file)
         logging.info(f"[GUI] OneDrive config file: {self.config_file}")
         logging.info(f"[GUI] OneDrive config dir: {self.config_dir}")
-        self._command = f"exec {client_bin_path} --confdir='{self.config_dir.group(1)}' --monitor -v {options}"
+        self._command = f"exec {client_bin_path} --confdir='{self.config_dir.group(1)}' --monitor {options}"
         logging.info(f"[GUI] Monitoring command: '{self._command}'")
         self.profile_name = profile
 
